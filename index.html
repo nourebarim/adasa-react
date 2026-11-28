@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="عدسة - عالم التصوير الفوتوغرافي. مقالات ودروس ونصائح للمصورين.">
+  <title>عدسة | عالم التصوير الفوتوغرافي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand" onclick="showPage('home')"><div class="brand-icon">📷</div><div><h1>عدسة</h1><small>عالم التصوير الفوتوغرافي</small></div></div>
+    <button class="menu-toggle" aria-label="فتح القائمة" onclick="toggleMenu()">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <button class="nav-btn active" data-page="home" onclick="showPage('home')">الرئيسية</button>
+      <button class="nav-btn" data-page="blog" onclick="showPage('blog')">المدونة</button>
+      <button class="nav-btn" data-page="about" onclick="showPage('about')">من نحن</button>
+    </nav>
+    <button class="cta" onclick="showPage('blog')">ابدأ القراءة ←</button>
+  </div>
+</header>
+
+<main>
+  <div id="home" class="page active">
+    <section class="hero">
+      <div class="pill">✨ عالم التصوير الفوتوغرافي الاحترافي</div>
+      <h2>اكتشف <span class="accent">فن</span> التصوير الفوتوغرافي</h2>
+      <p>انضم إلى مجتمع المصورين الشغوفين. تعلّم أسرار التقنيات، واكتشف أدلة المعدات، واستلهم أفضل الممارسات لتصنع صوراً تحكي قصتك.</p>
+      <div class="actions"><button class="primary" onclick="showPage('blog')">استكشف المقالات ←</button><button class="outline" onclick="showPage('about')">تعرف على قيمنا</button></div>
+      <div class="wrap"><div class="stats">
+        <div class="stat"><span class="stat-icon">👥</span><strong>+2 مليون</strong><span>قارئ شهرياً</span></div>
+        <div class="stat"><span class="stat-icon">📰</span><strong>+500</strong><span>مقالة منشورة</span></div>
+        <div class="stat"><span class="stat-icon">✍️</span><strong>+50</strong><span>كاتب وخبير</span></div>
+        <div class="stat"><span class="stat-icon">📂</span><strong>+15</strong><span>تصنيف متنوع</span></div>
+      </div></div>
+    </section>
+    <section class="content wrap">
+      <div class="section-head"><div class="pill">🔥 مقالات مختارة</div><h3>أحدث ما تم نشره</h3><p>دروس احترافية ونصائح عملية لتطوير مهاراتك في التصوير</p></div>
+      <div class="grid" id="featuredGrid"></div>
+      <div class="more-row"><button class="outline" onclick="showPage('blog')">عرض جميع المقالات ←</button></div>
+      <div class="newsletter"><h3>كن أول من يعرف جديد عدسة</h3><p>اشترك في نشرتنا البريدية لتصلك أحدث المقالات والنصائح.</p><form onsubmit="subscribe(event)"><input type="email" required placeholder="بريدك الإلكتروني"><button class="primary">اشترك الآن</button></form></div>
+    </section>
+  </div>
+
+  <div id="blog" class="page">
+    <div class="page-title"><div class="pill">📚 مكتبة المعرفة</div><h2>مدونة <span class="accent">عدسة</span></h2><p>اكتشف مقالات ودروساً تساعدك على رؤية العالم من زاوية مختلفة</p></div>
+    <section class="content wrap" style="padding-top:15px">
+      <div class="search"><input id="searchInput" type="search" placeholder="ابحث عن مقال..." oninput="renderBlog()"></div>
+      <div class="filters" id="filters"></div>
+      <div class="grid" id="blogGrid"></div>
+    </section>
+  </div>
+
+  <div id="about" class="page">
+    <div class="page-title"><div class="pill">🤎 قصتنا وشغفنا</div><h2>من <span class="accent">نحن</span></h2><p>نؤمن أن كل صورة تحمل حكاية تستحق أن تُروى</p></div>
+    <section class="content wrap" style="padding-top:15px">
+      <div class="about-intro"><div><h3>مرحباً بك في <span class="accent">عدسة</span></h3><p>عدسة مساحة عربية لكل محب للتصوير الفوتوغرافي؛ سواء كنت تخطو خطواتك الأولى خلف الكاميرا أو مصوراً محترفاً تبحث عن الإلهام. نشارك المعرفة بأسلوب واضح وعملي، ونساعدك على فهم الضوء والتكوين واختيار المعدات وتطوير رؤيتك الفنية.<br><br>هدفنا أن نجعل تعلّم التصوير متاحاً للجميع، وأن نبني مجتمعاً يتبادل الخبرات ويحتفي بالإبداع.</p></div><div class="about-photo" role="img" aria-label="مصور يستخدم كاميرا احترافية"></div></div>
+      <div class="section-head"><h3>القيم التي <span class="accent">نؤمن بها</span></h3><p>المبادئ التي توجه كل ما نقدمه</p></div>
+      <div class="values">
+        <div class="value"><div class="ico">🎯</div><h4>الجودة والإتقان</h4><p>نحرص على تقديم محتوى دقيق ومفيد يساعدك على تطوير مهاراتك.</p></div>
+        <div class="value"><div class="ico">💡</div><h4>الإبداع والإلهام</h4><p>نشجعك على التجربة ورؤية التفاصيل اليومية بطريقة جديدة.</p></div>
+        <div class="value"><div class="ico">🤝</div><h4>روح المجتمع</h4><p>نتعلم معاً ونشارك المعرفة والخبرات دون تعقيد.</p></div>
+      </div>
+      <div class="section-head" style="margin-top:48px"><h3>فريق <span class="accent">عدسة</span></h3><p>مجموعة من الشغوفين بالصورة والحكاية</p></div>
+      <div class="team">
+        <div class="person"><div class="avatar">م</div><h4>محمد علي</h4><span>مصور ومحرر محتوى</span></div>
+        <div class="person"><div class="avatar">س</div><h4>سارة أحمد</h4><span>متخصصة تصوير بورتريه</span></div>
+        <div class="person"><div class="avatar">ع</div><h4>عمر خالد</h4><span>خبير معدات وتقنيات</span></div>
+      </div>
+      <div class="newsletter"><h3>هل لديك سؤال أو اقتراح؟</h3><p>يسعدنا أن نسمع منك ونرحب بأفكارك لتطوير عدسة.</p><a class="primary" href="mailto:hello@adasa.example">تواصل معنا</a></div>
+    </section>
+  </div>
+</main>
+
+<footer><div>© <span id="year"></span> <strong>عدسة</strong> - عالم التصوير الفوتوغرافي. جميع الحقوق محفوظة.</div></footer>
+
+<div class="modal" id="articleModal" onclick="if(event.target===this)closeArticle()">
+  <div class="modal-box"><button class="close" onclick="closeArticle()" aria-label="إغلاق">×</button><div class="modal-img" id="modalImg"></div><div class="modal-content"><div class="meta" id="modalMeta"></div><h2 id="modalTitle"></h2><div id="modalText"></div></div></div>
+</div>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
